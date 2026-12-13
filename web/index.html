@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoMind (لَقطة) — Automated Adaptive Video Learning Platform</title>
+  <link rel="stylesheet" href="/styles.css?v=1" />
+</head>
+<body>
+  <!-- ==================== TOP PLATFORM NAVIGATION ==================== -->
+  <header class="top-bar">
+    <div class="top-brand">
+      <span class="brand-pulse"></span>
+      <span class="brand-title">VideoMind</span>
+      <span class="brand-ar">لَقطة</span>
+      <span class="platform-pill">PLATFORM</span>
+    </div>
+
+    <nav class="top-tabs">
+      <button class="top-tab active" data-page="student">🎬 Student App</button>
+      <button class="top-tab" data-page="studio">⚡ Creator Studio</button>
+      <button class="top-tab" data-page="settings">⚙️ API &amp; Mobile APK</button>
+    </nav>
+
+    <div class="top-right">
+      <label class="user-switcher" title="Test multi-user database persistence">
+        <span>👤</span>
+        <select id="user-select">
+          <option value="demo-student">demo-student</option>
+          <option value="student-omar">student-omar</option>
+          <option value="student-sara">student-sara</option>
+        </select>
+      </label>
+      <a href="/docs" target="_blank" class="btn-ghost-sm">API Docs ↗</a>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: STUDENT PLATFORM ==================== -->
+  <section id="page-student" class="page active">
+    <div class="student-layout">
+      <!-- Left Sidebar: Lesson Library -->
+      <aside class="lesson-sidebar">
+        <div class="sidebar-header">
+          <div>
+            <h2>Lessons</h2>
+            <p class="muted-sm">Pick any auto-processed lesson</p>
+          </div>
+          <button id="btn-go-studio" class="btn-primary-xs">+ New</button>
+        </div>
+
+        <div id="lesson-list" class="lesson-list"></div>
+
+        <div class="sidebar-footer">
+          <button id="btn-reset-user" class="btn-danger-outline">↻ Reset My Progress</button>
+        </div>
+      </aside>
+
+      <!-- Center: Embedded Mobile Experience Stage -->
+      <main class="phone-column">
+        <div class="phone-shell">
+          <div class="phone-notch"></div>
+
+          <header class="app-header">
+            <div class="app-header-left">
+              <strong id="phone-lesson-title">Loading lesson...</strong>
+              <span id="phone-lesson-sub" class="app-sub">VideoMind Embedded Feature</span>
+            </div>
+            <div class="app-header-right">
+              <button id="btn-speed" class="icon-pill" title="Playback speed">1×</button>
+              <button id="btn-mute" class="icon-pill" title="Toggle mute">🔊</button>
+            </div>
+          </header>
+
+          <div class="screen-container">
+            <!-- TAB 1: VERTICAL REELS FEED -->
+            <div id="view-reels" class="view active">
+              <div id="feed-mode-banner" class="feed-mode-banner hidden">
+                <span>⚡ Focused Weak-Point AI Recaps</span>
+                <button id="btn-exit-weak-mode">Show All</button>
+              </div>
+              <div id="reels-feed" class="reels-feed"></div>
+              <div class="desktop-nav-arrows">
+                <button id="btn-prev-card" title="Previous card (↑)">▲</button>
+                <button id="btn-next-card" title="Next card (↓)">▼</button>
+              </div>
+            </div>
+
+            <!-- TAB 2: CONCEPT TREE -->
+            <div id="view-tree" class="view scrollable-view">
+              <div class="section-hero">
+                <span id="tree-hero-tag" class="hero-tag">CONCEPT TREE</span>
+                <h3 id="tree-hero-title">Lesson Breakdown</h3>
+                <p id="tree-hero-sub"></p>
+                <div class="overall-progress">
+                  <div class="progress-row">
+                    <span>Lesson Mastery</span>
+                    <strong id="tree-avg-pct">50%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="tree-avg-bar" class="progress-fill" style="width:50%"></div>
+                  </div>
+                </div>
+              </div>
+              <div id="tree-list" class="tree-list"></div>
+            </div>
+
+            <!-- TAB 3: WEAK POINTS -->
+            <div id="view-weak" class="view scrollable-view">
+              <div class="section-hero">
+                <span class="hero-tag">ADAPTIVE MASTERY ENGINE</span>
+                <h3>Weak Points &amp; AI Recaps</h3>
+                <p>Miss any mini-quiz → flagged automatically &amp; paired with an AI Robot Recap!</p>
+              </div>
+              <div id="weak-cta-container"></div>
+              <div id="weak-list" class="tree-list"></div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav">
+            <button class="nav-btn" data-tab="tree">
+              <span class="nav-icon">📚</span>
+              <span>Concepts</span>
+            </button>
+            <button class="nav-btn active" data-tab="reels">
+              <span class="nav-icon">🎬</span>
+              <span>Smart Reels</span>
+            </button>
+            <button class="nav-btn" data-tab="weak">
+              <span class="nav-icon">🎯</span>
+              <span>Weak Points</span>
+              <span id="weak-badge" class="nav-badge hidden">0</span>
+            </button>
+          </nav>
+
+          <!-- ASK AI BOTTOM SHEET -->
+          <div id="qa-sheet" class="sheet-overlay hidden">
+            <div class="sheet-card">
+              <div class="sheet-handle"></div>
+              <div class="sheet-header">
+                <div>
+                  <h3>Ask Lesson AI</h3>
+                  <p id="qa-sub" class="sheet-sub">Grounded bilingual Q&amp;A with Jump-to-Clip</p>
+                </div>
+                <button class="sheet-close" id="btn-close-qa">✕</button>
+              </div>
+              <div id="qa-quick-prompts" class="quick-prompts"></div>
+              <div id="qa-messages" class="qa-messages">
+                <div class="qa-empty">Ask in English or Arabic — answers cite the exact teacher clip!</div>
+              </div>
+              <form id="qa-form" class="qa-form">
+                <input id="qa-input" type="text" placeholder="Ask about this lesson (EN / عربي)..." autocomplete="off" />
+                <button type="submit">Ask</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- NOTES BOTTOM SHEET -->
+          <div id="source-sheet" class="sheet-overlay hidden">
+            <div class="sheet-card">
+              <div class="sheet-handle"></div>
+              <div class="sheet-header">
+                <div>
+                  <h3 id="source-title">Concept Notes</h3>
+                  <p id="source-meta" class="sheet-sub"></p>
+                </div>
+                <button class="sheet-close" id="btn-close-source">✕</button>
+              </div>
+              <div class="source-body">
+                <div class="source-badge">KEY TAKEAWAYS</div>
+                <ul id="source-bullets" class="notes-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: CREATOR STUDIO (ZERO-MANUAL) ==================== -->
+  <section id="page-studio" class="page">
+    <div class="studio-container">
+      <div class="studio-hero">
+        <div>
+          <span class="hero-tag">ZERO-MANUAL AUTOMATED PIPELINE · $0 FREE STACK</span>
+          <h1>Creator Studio — Auto-Process Any Lecture</h1>
+          <p class="muted">Upload an MP4 or paste a YouTube URL. VideoMind automatically transcribes (Groq Whisper), builds the Concept Tree &amp; Quizzes (Gemini AI), slices Teacher Clips, renders Bilingual AI Robot Recaps, and publishes live to Web &amp; Android APK.</p>
+        </div>
+        <div id="studio-key-banner" class="key-status-box"></div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Upload / URL Form -->
+        <div class="card">
+          <div class="source-mode-tabs">
+            <button class="mode-btn active" data-source="upload">📁 Upload Video File</button>
+            <button class="mode-btn" data-source="url">🔗 Paste YouTube / Video URL</button>
+          </div>
+
+          <form id="studio-form" class="studio-form">
+            <div id="input-upload-wrap" class="dropzone">
+              <input id="video-file-input" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,.mp4,.mov,.mkv,.webm" />
+              <div class="dropzone-label">
+                <span class="dz-icon">🎬</span>
+                <strong id="file-chosen-name">Click or drop an MP4 / MOV / MKV / WEBM lecture video</strong>
+                <span class="muted-sm">Processed automatically in the background</span>
+              </div>
+            </div>
+
+            <div id="input-url-wrap" class="field hidden">
+              <label for="video-url-input">YouTube or Direct Video URL</label>
+              <input id="video-url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="inp-title">Lesson Title</label>
+                <input id="inp-title" type="text" placeholder="e.g., Support in Plants — Lesson 1" />
+              </div>
+              <div class="field">
+                <label for="inp-subject">Subject</label>
+                <input id="inp-subject" type="text" value="Biology" placeholder="e.g., Biology, Physics, Math" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="inp-chapter">Chapter / Module</label>
+                <input id="inp-chapter" type="text" value="Chapter 1" placeholder="Chapter 1" />
+              </div>
+              <div class="field">
+                <label for="inp-instructor">Instructor Name</label>
+                <input id="inp-instructor" type="text" value="Instructor" placeholder="Teacher name" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inp-lang">AI Robot Recap Language</label>
+              <select id="inp-lang">
+                <option value="auto">Auto-Detect (Matches Lecture Language — EN or Egyptian Arabic)</option>
+                <option value="en">English (LTR Chalkboard + English Voice)</option>
+                <option value="ar">Egyptian Arabic · مصري (RTL Chalkboard + Arabic Voice)</option>
+              </select>
+            </div>
+
+            <button id="btn-submit-studio" type="submit" class="btn-primary-lg">
+              🚀 Auto-Process &amp; Publish Lesson
+            </button>
+            <div id="studio-form-msg" class="form-msg"></div>
+          </form>
+        </div>
+
+        <!-- Right: Live Jobs Queue -->
+        <div class="card">
+          <div class="card-header-row">
+            <h3>⚡ Live Processing Queue</h3>
+            <button id="btn-refresh-jobs" class="btn-ghost-sm">↻ Refresh</button>
+          </div>
+          <div id="jobs-list" class="jobs-list"></div>
+        </div>
+      </div>
+
+      <!-- Published Lessons Table -->
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header-row">
+          <h3>📚 Published Platform Lessons</h3>
+          <span class="muted-sm">Live immediately on both Web Platform &amp; Android APK</span>
+        </div>
+        <div id="studio-lessons-table" class="studio-lessons-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: API KEYS & MOBILE APK ==================== -->
+  <section id="page-settings" class="page">
+    <div class="studio-container">
+      <div class="studio-grid">
+        <div class="card">
+          <span class="hero-tag">FREE AI API KEYS ($0 · NO CREDIT CARD)</span>
+          <h2>Configure Automated Pipeline Keys</h2>
+          <p class="muted">Paste your free keys once to unlock 100% automatic transcription, concept segmentation, quizzes, and live Gemini bilingual Q&amp;A.</p>
+
+          <form id="settings-form" class="studio-form" style="margin-top: 16px;">
+            <div class="field">
+              <label for="key-groq">
+                Groq API Key (Free Whisper large-v3-turbo) —
+                <a href="https://console.groq.com/keys" target="_blank">Get free key ↗</a>
+              </label>
+              <input id="key-groq" type="password" placeholder="gsk_..." autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="key-gemini">
+                Google Gemini API Key (Free Concept Tree + Q&amp;A) —
+                <a href="https://aistudio.google.com/apikey" target="_blank">Get free key ↗</a>
+              </label>
+              <input id="key-gemini" type="password" placeholder="AIza..." autocomplete="off" />
+            </div>
+            <button type="submit" class="btn-primary-lg">💾 Save Keys</button>
+            <div id="settings-msg" class="form-msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="hero-tag">EMBEDDABLE ANDROID .APK CONNECTION</span>
+          <h2>Connect the Mobile App (.apk)</h2>
+          <p class="muted">Your React Native Expo app (<code>platform/mobile/</code>) embeds VideoMind as a drop-in feature inside a sample Host App and connects directly to this backend.</p>
+
+          <div class="info-box">
+            <div class="info-label">Current Platform Server URL</div>
+            <div class="copy-row">
+              <code id="server-url-display"></code>
+              <button id="btn-copy-url" class="btn-primary-xs">Copy</button>
+            </div>
+          </div>
+
+          <ol class="setup-steps">
+            <li>For cloud testing anywhere: deploy <code>platform/</code> to <strong>Hugging Face Spaces (Free Docker)</strong> + <strong>Supabase (Free DB)</strong>.</li>
+            <li>Build the installable Android <code>.apk</code> for free via <code>npx eas build -p android --profile preview</code> inside <code>platform/mobile/</code>.</li>
+            <li>Install the <code>.apk</code> on any Android phone, tap <strong>Server URL</strong> in the top corner of the Host App, paste your server URL, and test live!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/app.js?v=1"></script>
+</body>
+</html>
