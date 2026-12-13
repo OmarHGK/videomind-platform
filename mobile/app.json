@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "VideoMind (Laqta)",
+    "slug": "videomind-laqta",
+    "owner": "vidmind",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#080d16"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.videomind.laqta"
+    },
+    "android": {
+      "package": "com.videomind.laqta",
+      "adaptiveIcon": {
+        "backgroundColor": "#080d16"
+      },
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "plugins": [],
+    "extra": {
+      "eas": {
+        "projectId": "ab2cc1c1-37d6-407e-ba52-c19f6c6ad71d"
+      }
+    }
+  }
+}

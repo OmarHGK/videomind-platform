@@ -1,8 +1,11 @@
 **/.venv/
 **/__pycache__/
 **/node_modules/
+**/.expo/
 backend/.env
 data/
 media/uploads/
+bin/
 *.db
+*.apk
 .DS_Store
